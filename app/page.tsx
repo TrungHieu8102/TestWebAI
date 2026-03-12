@@ -1,4 +1,44 @@
 import Link from "next/link";
 import { getFeaturedProducts } from "@/lib/data";
 import { ProductGrid } from "@/components/Storefront";
-export default async function Home(){ const products = await getFeaturedProducts(); return <div className="space-y-16"><section className="card overflow-hidden bg-[radial-gradient(circle_at_top,rgba(184,145,87,.18),transparent_42%)] px-8 py-16 md:px-16 md:py-24"><div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr] md:items-end"><div className="space-y-6"><p className="text-xs uppercase tracking-[0.4em] text-[var(--gold)]">Spring / Summer Edit</p><h1 className="max-w-3xl text-5xl font-semibold leading-tight md:text-7xl">Quiet luxury pieces with runway energy.</h1><p className="max-w-xl text-base text-black/60 md:text-lg">A polished luxury-inspired storefront demo with editorial styling, seeded catalog data, client cart flow, and a simple local admin dashboard.</p><div className="flex flex-wrap gap-4"><Link href="/products" className="rounded-full bg-black px-6 py-3 text-sm font-medium text-white hover:bg-[var(--gold)] hover:text-black">Shop the collection</Link><Link href="/admin" className="rounded-full border border-black px-6 py-3 text-sm font-medium hover:border-[var(--gold)] hover:text-[var(--gold)]">Open admin dashboard</Link></div></div><div className="grid gap-4 text-sm text-black/60"><div className="rounded-[24px] bg-white p-6"><p className="text-3xl font-semibold text-black">06</p><p>Seeded luxury-inspired products across tailoring, dresses, bags, shoes, and accessories.</p></div><div className="rounded-[24px] bg-black p-6 text-white"><p className="text-3xl font-semibold">Fullstack</p><p>Next.js App Router + Prisma + SQLite + Tailwind with a low-friction local setup.</p></div></div></div></section><section className="space-y-6"><div className="flex items-center justify-between gap-4"><div><p className="text-sm uppercase tracking-[0.25em] text-[var(--gold)]">Featured edit</p><h2 className="mt-2 text-3xl font-semibold">Investment pieces, curated for local demo shopping.</h2></div><Link href="/products" className="text-sm underline">View all products</Link></div><ProductGrid products={products} /></section></div>; }
+
+export default async function Home() {
+  const products = await getFeaturedProducts();
+  return (
+    <div className="space-y-16">
+      <section className="card overflow-hidden bg-[radial-gradient(circle_at_top,rgba(184,145,87,.18),transparent_42%)] px-8 py-16 md:px-16 md:py-24">
+        <div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr] md:items-end">
+          <div className="space-y-6">
+            <p className="text-xs uppercase tracking-[0.4em] text-[var(--gold)]">Spring / Summer Edit</p>
+            <h1 className="max-w-3xl text-5xl font-semibold leading-tight md:text-7xl">Quiet luxury pieces with runway energy.</h1>
+            <p className="max-w-xl text-base text-black/60 md:text-lg">A curated selection of luxury-inspired fashion with editorial styling, full cart and checkout, and an admin dashboard.</p>
+            <div className="flex flex-wrap gap-4">
+              <Link href="/products" className="rounded-full bg-black px-6 py-3 text-sm font-medium text-white hover:bg-[var(--gold)] hover:text-black">Shop the collection</Link>
+              <Link href="/admin" className="rounded-full border border-black px-6 py-3 text-sm font-medium hover:border-[var(--gold)] hover:text-[var(--gold)]">Open admin dashboard</Link>
+            </div>
+          </div>
+          <div className="grid gap-4 text-sm text-black/60">
+            <div className="rounded-[24px] bg-white p-6">
+              <p className="text-3xl font-semibold text-black">06</p>
+              <p>Products across tailoring, dresses, bags, shoes, and accessories.</p>
+            </div>
+            <div className="rounded-[24px] bg-black p-6 text-white">
+              <p className="text-3xl font-semibold">Fullstack</p>
+              <p>Next.js App Router + Prisma + Postgres + Tailwind with full order capture.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="space-y-6">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <p className="text-sm uppercase tracking-[0.25em] text-[var(--gold)]">Featured edit</p>
+            <h2 className="mt-2 text-3xl font-semibold">Investment pieces, curated for you.</h2>
+          </div>
+          <Link href="/products" className="text-sm underline">View all products</Link>
+        </div>
+        <ProductGrid products={products} />
+      </section>
+    </div>
+  );
+}

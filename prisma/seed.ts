@@ -19,6 +19,7 @@ const products = [
 ];
 
 async function main() {
+  console.log("Seeding users...");
   await prisma.user.upsert({
     where: { email: "admin@luxeatelier.demo" },
     update: {},
@@ -43,8 +44,14 @@ async function main() {
     },
   });
 
+  console.log("Seeding products...");
+  // Delete order items and orders that reference products before deleting products
+  await prisma.orderItem.deleteMany();
+  await prisma.order.deleteMany();
   await prisma.product.deleteMany();
   await prisma.product.createMany({ data: products });
+
+  console.log("Seed complete.");
 }
 
 main()

@@ -1,13 +1,10 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { AddToCart } from "@/components/AddToCart";
-import { getProductBySlug, getProducts, parseArray } from "@/lib/data";
+import { getProductBySlug, parseArray } from "@/lib/data";
 import { formatCurrency } from "@/lib/utils";
 
-export async function generateStaticParams() {
-  const products = await getProducts();
-  return products.map((product) => ({ slug: product.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export default async function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
