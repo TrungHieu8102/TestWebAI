@@ -17,15 +17,24 @@ export default async function Home() {
               <Link href="/admin" className="rounded-full border border-black px-6 py-3 text-sm font-medium hover:border-[var(--gold)] hover:text-[var(--gold)]">Open admin dashboard</Link>
             </div>
           </div>
-          <div className="grid gap-4 text-sm text-black/60">
-            <div className="rounded-[24px] bg-white p-6">
-              <p className="text-3xl font-semibold text-black">06</p>
-              <p>Products across tailoring, dresses, bags, shoes, and accessories.</p>
-            </div>
-            <div className="rounded-[24px] bg-black p-6 text-white">
-              <p className="text-3xl font-semibold">Fullstack</p>
-              <p>Next.js App Router + Prisma + Postgres + Tailwind with full order capture.</p>
-            </div>
+          <div className="grid grid-cols-2 gap-3 text-sm">
+            {[
+              { label: "Outerwear", desc: "Blazers & coats" },
+              { label: "Dresses", desc: "Evening & day" },
+              { label: "Bags", desc: "Leather goods" },
+              { label: "Shoes", desc: "Loafers & heels" },
+              { label: "Bottoms", desc: "Trousers & skirts" },
+              { label: "Accessories", desc: "Scarves & more" },
+            ].map(({ label, desc }) => (
+              <Link
+                key={label}
+                href={`/products?category=${label}`}
+                className="rounded-[20px] bg-white px-5 py-4 transition hover:bg-[var(--gold)]/10 hover:ring-1 hover:ring-[var(--gold)]"
+              >
+                <p className="font-semibold text-black">{label}</p>
+                <p className="mt-0.5 text-black/50">{desc}</p>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
