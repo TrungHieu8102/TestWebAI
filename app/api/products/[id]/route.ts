@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { allowCatalogWrites } from "@/lib/env";
+import { requireAdmin } from "@/lib/auth";
 
 export async function GET(_: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -9,13 +9,7 @@ export async function GET(_: NextRequest, { params }: { params: Promise<{ id: st
 }
 
 export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  if (!allowCatalogWrites) {
-    return NextResponse.json(
-      { error: "Catalog writes are disabled on the deployed demo. Use local development for admin CRUD." },
-      { status: 403 },
-    );
-  }
-
+  await requireAdmin();
   const { id } = await params;
   const body = await request.json();
   const product = await prisma.product.update({
@@ -39,13 +33,7 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
 }
 
 export async function DELETE(_: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  if (!allowCatalogWrites) {
-    return NextResponse.json(
-      { error: "Catalog writes are disabled on the deployed demo. Use local development for admin CRUD." },
-      { status: 403 },
-    );
-  }
-
+  await requireAdmin();
   const { id } = await params;
   await prisma.product.delete({ where: { id: Number(id) } });
   return NextResponse.json({ ok: true });

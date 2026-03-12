@@ -6,7 +6,8 @@ Luxury-inspired fashion ecommerce demo built as a self-contained local project.
 - Next.js App Router
 - Tailwind CSS v4
 - Prisma ORM
-- SQLite
+- SQLite for local development (easily swappable to Postgres for production)
+- Cookie-based auth with role-based admin access
 - Zustand cart state
 
 ## Included
@@ -14,10 +15,12 @@ Luxury-inspired fashion ecommerce demo built as a self-contained local project.
 - Product listing with search, category filter, and sort
 - Product detail pages
 - Client-side cart
-- Demo checkout form
-- Admin dashboard for local catalog management
+- Auth: register, login, logout
+- Demo checkout gated behind login
+- Admin dashboard for product management
+- Admin user management with roles and account status
 - Product CRUD API routes with Prisma
-- Seeded sample products
+- Seeded sample products + demo users
 - Responsive UI
 
 ## Setup
@@ -41,16 +44,25 @@ Luxury-inspired fashion ecommerce demo built as a self-contained local project.
    ```
 5. Open http://localhost:3000
 
+## Demo accounts
+- Admin: `admin@luxeatelier.demo` / `Admin123!`
+- User: `customer@luxeatelier.demo` / `User123!`
+
 ## API
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `POST /api/auth/logout`
 - `GET /api/products`
-- `POST /api/products`
+- `POST /api/products` (admin)
 - `GET /api/products/:id`
-- `PUT /api/products/:id`
-- `DELETE /api/products/:id`
+- `PUT /api/products/:id` (admin)
+- `DELETE /api/products/:id` (admin)
+- `GET /api/admin/users` (admin)
+- `POST /api/admin/users` (admin)
+- `PATCH /api/admin/users/:id` (admin)
 
 ## Notes
-- Mock local admin only; no real auth is wired in.
-- On Vercel/deployed demo environments, catalog write actions are intentionally disabled.
+- This repo currently uses SQLite so local development is frictionless.
+- For full write-safe Vercel production, switch `DATABASE_URL` to managed Postgres and update Prisma datasource provider to `postgresql`.
 - Checkout is a demo form only.
-- Catalog is luxury-inspired and does not imply counterfeit goods.
 - Product photos use remote Unsplash URLs.

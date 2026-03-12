@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { allowCatalogWrites } from "@/lib/env";
+import { requireAdmin } from "@/lib/auth";
 
 export async function GET() {
   return NextResponse.json(
@@ -9,13 +9,7 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
-  if (!allowCatalogWrites) {
-    return NextResponse.json(
-      { error: "Catalog writes are disabled on the deployed demo. Use local development for admin CRUD." },
-      { status: 403 },
-    );
-  }
-
+  await requireAdmin();
   const body = await request.json();
   const product = await prisma.product.create({
     data: {

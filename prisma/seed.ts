@@ -1,5 +1,14 @@
 import { PrismaClient } from "@prisma/client";
+import { randomBytes, scryptSync } from "crypto";
+
 const prisma = new PrismaClient();
+
+function hashPassword(password: string) {
+  const salt = randomBytes(16).toString("hex");
+  const hash = scryptSync(password, salt, 64).toString("hex");
+  return `${salt}:${hash}`;
+}
+
 const products = [
   { name: "Noir Signature Blazer", slug: "noir-signature-blazer", category: "Outerwear", description: "A sculpted single-breasted blazer with satin peak lapels and a clean tailored waist.", price: 890, image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1200&q=80", gallery: JSON.stringify(["https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1200&q=80","https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=80"]), material: "Wool blend", color: "Black", sizes: JSON.stringify(["XS","S","M","L"]), featured: true, inventory: 9 },
   { name: "Ivory Silk Column Dress", slug: "ivory-silk-column-dress", category: "Dresses", description: "Fluid silk dress with minimalist straps and an elegant evening silhouette.", price: 1240, image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1200&q=80", gallery: JSON.stringify(["https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1200&q=80"]), material: "Silk charmeuse", color: "Ivory", sizes: JSON.stringify(["XS","S","M"]), featured: true, inventory: 5 },
@@ -8,5 +17,40 @@ const products = [
   { name: "Maison Chain Loafers", slug: "maison-chain-loafers", category: "Shoes", description: "Soft leather loafers finished with a refined chain detail and cushioned sole.", price: 710, image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1200&q=80", gallery: JSON.stringify(["https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1200&q=80"]), material: "Calf leather", color: "Espresso", sizes: JSON.stringify(["36","37","38","39","40"]), featured: false, inventory: 8 },
   { name: "Atelier Cashmere Scarf", slug: "atelier-cashmere-scarf", category: "Accessories", description: "Lightweight cashmere scarf designed for layering with tonal fringe edges.", price: 320, image: "https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&w=1200&q=80", gallery: JSON.stringify(["https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&w=1200&q=80"]), material: "Cashmere", color: "Taupe", sizes: JSON.stringify(["One Size"]), featured: false, inventory: 15 }
 ];
-async function main(){ await prisma.product.deleteMany(); await prisma.product.createMany({data:products}); }
-main().then(()=>prisma.$disconnect()).catch(async(e)=>{console.error(e); await prisma.$disconnect(); process.exit(1);});
+
+async function main() {
+  await prisma.user.upsert({
+    where: { email: "admin@luxeatelier.demo" },
+    update: {},
+    create: {
+      email: "admin@luxeatelier.demo",
+      name: "Store Admin",
+      role: "ADMIN",
+      isActive: true,
+      passwordHash: hashPassword("Admin123!"),
+    },
+  });
+
+  await prisma.user.upsert({
+    where: { email: "customer@luxeatelier.demo" },
+    update: {},
+    create: {
+      email: "customer@luxeatelier.demo",
+      name: "Demo Customer",
+      role: "USER",
+      isActive: true,
+      passwordHash: hashPassword("User123!"),
+    },
+  });
+
+  await prisma.product.deleteMany();
+  await prisma.product.createMany({ data: products });
+}
+
+main()
+  .then(() => prisma.$disconnect())
+  .catch(async (e) => {
+    console.error(e);
+    await prisma.$disconnect();
+    process.exit(1);
+  });
