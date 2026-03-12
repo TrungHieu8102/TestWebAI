@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "crypto";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import { isVercel } from "@/lib/env";
 
 const SESSION_COOKIE = "luxe_session";
 const SESSION_SECRET = process.env.SESSION_SECRET || "dev-only-change-me";
@@ -51,6 +52,8 @@ export async function clearSession() {
 }
 
 export async function getCurrentUser(): Promise<SessionUser | null> {
+  if (isVercel) return null;
+
   const store = await cookies();
   const token = store.get(SESSION_COOKIE)?.value;
   if (!token) return null;
