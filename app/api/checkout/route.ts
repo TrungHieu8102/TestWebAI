@@ -30,29 +30,35 @@ export async function POST(request: NextRequest) {
 
   const user = await getCurrentUser();
 
-  const order = await prisma.order.create({
-    data: {
-      userId: user?.id ?? null,
-      email,
-      name: `${firstName} ${lastName}`.trim(),
-      address,
-      city,
-      state,
-      zip,
-      total,
-      status: "pending",
-      items: {
-        create: items.map((item) => ({
-          productId: item.id,
-          name: item.name,
-          price: item.price,
-          quantity: item.quantity,
-          size: item.size ?? null,
-        })),
+  try {
+    const order = await prisma.order.create({
+      data: {
+        userId: user?.id ?? null,
+        email,
+        name: `${firstName} ${lastName}`.trim(),
+        address,
+        city,
+        state,
+        zip,
+        total,
+        status: "pending",
+        items: {
+          // productId set to null — snapshot only, decoupled from catalog
+          // so product deletions or re-seeds never break existing orders
+          create: items.map((item) => ({
+            productId: null,
+            name: item.name,
+            price: item.price,
+            quantity: item.quantity,
+            size: item.size ?? null,
+          })),
+        },
       },
-    },
-    include: { items: true },
-  });
-
-  return NextResponse.json({ ok: true, orderId: order.id, total: order.total }, { status: 201 });
+      include: { items: true },
+    });
+    return NextResponse.json({ ok: true, orderId: order.id, total: order.total }, { status: 201 });
+  } catch (err) {
+    console.error("Checkout order create failed:", err);
+    return NextResponse.json({ error: "Failed to place order. Please try again." }, { status: 500 });
+  }
 }
