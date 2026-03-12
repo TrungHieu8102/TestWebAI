@@ -1,0 +1,4 @@
+"use client";
+import { useState } from "react";
+import { useCartStore } from "@/lib/store";
+export function AddToCart({ product }: { product: { id:number; name:string; slug:string; price:number; image:string; sizes:string[] } }) { const addItem = useCartStore((s)=>s.addItem); const [size,setSize]=useState(product.sizes[0]||"One Size"); const [added,setAdded]=useState(false); return <div className="space-y-4"><select value={size} onChange={(e)=>setSize(e.target.value)} className="w-full rounded-full border border-black/10 px-4 py-3">{product.sizes.map((s)=><option key={s}>{s}</option>)}</select><button className="w-full rounded-full bg-black px-5 py-3 text-sm font-medium text-white hover:bg-[var(--gold)] hover:text-black" onClick={()=>{addItem({...product,size}); setAdded(true); setTimeout(()=>setAdded(false),1200);}}>{added?"Added to cart":"Add to cart"}</button></div>; }
