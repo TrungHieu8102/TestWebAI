@@ -18,7 +18,7 @@ export function CheckoutClient({ user }: { user: { name: string; email: string }
         <h1 className="text-3xl font-semibold">Login required</h1>
         <p className="text-sm text-black/60">Please log in or create an account before checking out.</p>
         <button
-          onClick={() => router.push("/login")}
+          onClick={() => router.push("/login?redirect=/checkout")}
           className="rounded-full bg-black px-5 py-3 text-sm font-medium text-white hover:bg-[var(--gold)] hover:text-black"
         >
           Go to login
@@ -101,7 +101,7 @@ export function CheckoutClient({ user }: { user: { name: string; email: string }
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         <input name="firstName" required placeholder="First name" defaultValue={firstName} className="rounded-full border border-black/10 px-4 py-3" />
-        <input name="lastName" required placeholder="Last name" defaultValue={lastName} className="rounded-full border border-black/10 px-4 py-3" />
+        <input name="lastName" placeholder="Last name" defaultValue={lastName} className="rounded-full border border-black/10 px-4 py-3" />
       </div>
       <input name="email" required type="email" placeholder="Email address" defaultValue={user.email} className="w-full rounded-full border border-black/10 px-4 py-3" />
       <input name="address" required placeholder="Street address" className="w-full rounded-full border border-black/10 px-4 py-3" />
