@@ -1,0 +1,15 @@
+Please use the bridge protocol in this repo.
+
+Always check these files:
+- bridge/TASK.md
+- bridge/STATUS.md
+- bridge/RESULT.md
+- bridge/CLAUDE_INSTRUCTIONS.md
+
+Behavior required:
+- Read TASK.md first.
+- Execute the current task.
+- Update STATUS.md as you work.
+- Write final outcome or blocker to RESULT.md.
+- Keep going autonomously for work inside this repository.
+- Minimize approval prompts when the action stays inside this project.
